@@ -117,10 +117,11 @@ def generate_launch_description():
                 name=[TextSubstitution(text='camera_tf_'), TextSubstitution(text=cam_id)],
                 condition=IfCondition(
                     PythonExpression([
+                        "'",
                         LaunchConfiguration('camera_id'),
-                        ' == "',
+                        "' == '",
                         cam_id,
-                        '"',
+                        "'",
                     ])
                 ),
                 arguments=[
